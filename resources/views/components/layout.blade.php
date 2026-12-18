@@ -23,7 +23,20 @@
                 <a href="#">Saleries</a>
                 <a href="#">Companies</a>
             </div>
-            <div class="post">Post a Job</div>
+
+            @auth
+                <div>
+                    <a href="jobs/create">Post a Job</a>
+                    <a href="auth/logout">logut</a>
+                </div>  
+            @endauth
+
+            @guest
+                <div class="space-x-6 font-bold">
+                    <a href="/register">register</a>
+                    <a href="/login">Login</a>
+                </div>
+            @endguest            
         </nav>
         <main class="mt-10 max-w-242 mx-auto">
             {{ $slot }}

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException as ValidationException;
 
 class SessionController extends Controller
 {
@@ -19,7 +21,7 @@ class SessionController extends Controller
      */
     public function create()
     {
-        //
+        return view ('auth.login');
     }
 
     /**
@@ -27,7 +29,25 @@ class SessionController extends Controller
      */
     public function store(Request $request)
     {
-        //
+     
+        // validate
+        $attributes = request()->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'] 
+        ]);
+        
+        // login user
+        if (! Auth::attempt($attributes)) {
+            throw ValidationException::withMessages([
+                'email' => 'sorry, those credentials does not match'
+            ]);
+        }
+
+        // regenerate session token
+        request()->session()->regenerate();
+        
+        // redirect
+        return redirect('/');   
     }
 
     /**
@@ -59,6 +79,8 @@ class SessionController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        Auth::logout();
+
+        return redirect('/');
     }
 }
