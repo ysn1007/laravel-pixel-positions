@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..600;1,100..600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-black text-white font-hankenGrotesk">
+<body class="bg-black text-white font-hankenGrotesk pb-20">
     <div class="px-10">
         <nav class="flex justify-between items-center p-4 border-b border-white/10">
             <div class="logo">
