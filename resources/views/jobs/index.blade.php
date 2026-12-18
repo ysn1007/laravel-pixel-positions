@@ -4,9 +4,9 @@
         <section class="text-center pt-6">
             <h1 class="font-bold text-4xl">Let's find your next job</h1>
 
-            <form action="" class="mt-6">
-                <input type="text" placeholder="Search for a job..." class="bg-white/5 rounded-xl border border-transparent focus:border-blue-600 transition-colors duration-400 px-5 py-3 w-full max-w-xl">
-            </form>
+            <x-forms.form action="/search" class="mt-6">
+                <x-forms.input :label="false" name="q" placeholder="Web Developer..."></x-forms.input>
+            </x-forms.form>
         </section>
         <section class="pt-10">
         
